@@ -1,5 +1,7 @@
 # Cas 3 · Handoff : prêt à coller
 
+Pendant l'atelier, ce cas est montré en démo s'il reste du temps. Vous pouvez le refaire chez vous.
+
 Fichiers à joindre, à chaque nouvelle conversation :
 
 - [`cas3-concept-retenu.md`](../entrees/cas3-concept-retenu.md)
