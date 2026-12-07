@@ -10,6 +10,8 @@ Fichiers à joindre :
 
 ## 1. Le v0
 
+Ce prompt de départ n'est pas un modèle : il est là pour être critiqué.
+
 Nouvelle conversation. Collez ce texte, **joignez les fichiers**, envoyez.
 
 ```text

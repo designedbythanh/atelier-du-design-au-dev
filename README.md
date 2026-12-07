@@ -12,7 +12,7 @@ Tout ce qu'il faut pour les 3 cas pratiques. Le cas est fictif : **Cabinet Les A
 
 1. Téléchargez le kit : [ZIP](https://github.com/designedbythanh/atelier-du-design-au-dev/archive/refs/heads/main.zip). Décompressez-le.
 2. Ouvrez la page « prêt à coller » du cas. Tout y est, dans l'ordre.
-3. Copiez le texte dans une nouvelle conversation Claude, **joignez les fichiers** (bouton « + » ou glisser-déposer), envoyez.
+3. Copiez le texte dans Claude. La page vous dit s'il faut une nouvelle conversation ou rester dans la même. **Joignez les fichiers indiqués** (bouton « + » ou glisser-déposer), envoyez.
 
 | Cas | Pendant l'atelier | Prêt à coller | Fichiers à joindre |
 |---|---|---|---|
