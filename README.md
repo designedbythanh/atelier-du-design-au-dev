@@ -18,7 +18,7 @@ Tout ce qu'il faut pour les 3 cas pratiques. Le cas est fictif : **Cabinet Les A
 |---|---|---|---|
 | 1 · Cadrage | En binôme, 15 min | [**Ouvrir le cas 1**](prets-a-coller/cas1-cadrage.md) | [`cabinet.md`](donnees/cabinet.md), [`avis-patients.md`](donnees/avis-patients.md), [`notes-secretariat.md`](donnees/notes-secretariat.md) |
 | 2 · Maquette | En binôme, 20 min | [**Ouvrir le cas 2**](prets-a-coller/cas2-maquette.md) | v0 : [`cas2-idee-de-depart.md`](entrees/cas2-idee-de-depart.md). v1 : le même fichier + [`cas2-cadrage.md`](entrees/cas2-cadrage.md) |
-| 3 · Handoff | Démo, s'il reste du temps | [**Ouvrir le cas 3**](prets-a-coller/cas3-handoff.md) | [`cas3-concept-retenu.md`](entrees/cas3-concept-retenu.md), [`cas3-prototype.html`](entrees/cas3-prototype.html), [`cas2-cadrage.md`](entrees/cas2-cadrage.md) |
+| 3 · Prétest persona | Démo, s'il reste du temps | [**Ouvrir le cas 3**](prets-a-coller/cas3-persona.md) | Rien si vous restez dans la conversation de votre maquette v1. Sinon : [`cas3-maquette.html`](entrees/cas3-maquette.html) |
 
 ## La boucle
 
@@ -29,10 +29,11 @@ Tout ce qu'il faut pour les 3 cas pratiques. Le cas est fictif : **Cabinet Les A
 3. **Cas 2.** Vous créez une maquette v0 avec l'idée de départ seule.
 4. Vous créez une maquette v1 dans une nouvelle conversation, avec le cadrage du kit et votre phrase.
 5. Vous comparez les deux maquettes.
+6. **Cas 3, en démo.** Claude joue Fatima, qui prend les RDV de sa mère, et essaie la maquette v1. On choisit un blocage, Claude le corrige.
 
-Le cadrage du cas 2 est déjà prêt dans le kit : pas besoin de rédiger le vôtre. Les skills v0 seuls sont dans [`skills-v0/`](skills-v0/).
+Le cadrage du cas 2 est déjà prêt dans le kit : pas besoin de rédiger le vôtre. Les skills de départ, seuls, sont dans [`skills-v0/`](skills-v0/).
 
-Le prototype du cas 3 : téléchargez `cas3-prototype.html` (bouton « Download raw file ») et ouvrez-le dans votre navigateur.
+La maquette du cas 3 : téléchargez `cas3-maquette.html` (bouton « Download raw file ») et ouvrez-la dans votre navigateur.
 
 ## Comment juger la sortie
 
@@ -42,7 +43,7 @@ La réponse n'est pas dans l'IA, elle est dans les fichiers du kit. Comparez la 
 |---|---|---|
 | 1 · Cadrage | [`donnees/notes-secretariat.md`](donnees/notes-secretariat.md) | Ce que Nathalie dit et que la sortie ne dit pas, c'est un manque : le prompt de l'étape 2 vous aide à le trouver. Lequel est grave pour ce cabinet ? Chaque affirmation se rattache-t-elle à un avis ou à une note ? Un chiffre sans source est inventé. Est-ce un problème posé, ou déjà une liste de solutions ? |
 | 2 · Maquette | [`entrees/cas2-cadrage.md`](entrees/cas2-cadrage.md) | Où est votre point grave à l'écran ? La maquette respecte-t-elle « À ne pas casser », « Contraintes » et « Ce qu'on ne fait pas » ? Essayez de réserver pour un nourrisson : le cadrage dit que ce motif ne se réserve pas en ligne. |
-| 3 · Handoff | [`entrees/cas3-prototype.html`](entrees/cas3-prototype.html) | Le dev ouvre le prototype dans son navigateur et clique le parcours. Avec ce document seul, pourrait-il coder demain sans revenir vers le designer ? |
+| 3 · Prétest persona | L'avis n° 10 dans [`donnees/avis-patients.md`](donnees/avis-patients.md), et la maquette | Cliquez le parcours de Fatima : le blocage existe-t-il vraiment à l'écran ? Qu'est-ce que Claude a supposé sur elle ? Que faudrait-il vérifier avec de vraies personnes ? |
 
 ## Écrire votre propre skill
 
@@ -66,7 +67,7 @@ Vous avez sans doute déjà ce cadrage sous un autre nom : brief, PRD, page Noti
 
 ## Après l'atelier
 
-Les skills v1 de Thanh (cadrage, idéation, handoff) et un guide pour installer un skill seront ajoutés ici.
+D'autres skills de Thanh (cadrage, idéation, handoff) et un guide pour installer un skill seront ajoutés ici.
 
 ## Licence
 

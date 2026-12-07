@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabinet Les Allées · Prendre rendez-vous</title>
+<!-- Maquette cliquable du cas 3 : données fictives, rien n'est envoyé ni enregistré. -->
+<style>
+:root{
+  --ink:#17302b;--soft:#52665f;--line:#d8e1dc;--bg:#f6f8f5;--card:#fff;
+  --green:#176451;--green-l:#e3f1ec;--warm:#8a4b16;--warm-l:#fdf0e1;--err:#a8261b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#dfe6e2;display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh}
+.app{width:100%;max-width:420px;height:100vh;height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:500px){.app{height:min(840px,94vh);border-radius:28px;box-shadow:0 20px 60px #0003}}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:8px;min-height:62px}
+.back{border:0;background:none;font-size:26px;width:44px;height:44px;margin-left:-10px;cursor:pointer;color:var(--ink)}
+.brand{font-weight:700}
+.step{font-size:13px;color:var(--soft)}
+main{flex:1;overflow-y:auto;padding:20px 16px 24px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:24px;line-height:1.2;margin-bottom:6px;outline:0}
+h2{font-size:15px;margin:22px 0 8px}
+.lead{color:var(--soft);margin-bottom:16px}
+button,input{font:inherit;color:inherit}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 40px 14px 14px;margin-bottom:10px;cursor:pointer;position:relative}
+.choice::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--soft)}
+.choice strong{display:block}
+.choice span{font-size:14px;color:var(--soft)}
+.choice .tag{display:inline-block;margin-top:6px;background:var(--warm-l);color:var(--warm);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.choice.phone{background:var(--warm-l);border-color:#efd4b3}
+.link{background:none;border:0;color:var(--green);text-decoration:underline;cursor:pointer;padding:12px 0;text-align:left;font-weight:600}
+.note{border-radius:12px;padding:12px 14px;background:var(--warm-l);margin-bottom:14px;font-size:15px}
+.check{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:600;min-height:36px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;min-width:76px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.chip small{display:block;font-size:11px;font-weight:600}
+label.field{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+label.field input{display:block;width:100%;margin-top:4px;height:48px;border:1.5px solid #b9c7c0;border-radius:10px;padding:0 12px;background:#fff;font-weight:400}
+.hint{font-size:14px;color:var(--soft)}
+.error{color:var(--err);font-weight:600;font-size:15px;margin:8px 0}
+footer{background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;padding:8px 14px;text-align:center}
+.btn.alt{background:#fff;color:var(--green)}
+.btn:disabled{background:#c9d3ce;border-color:#c9d3ce;color:#45564f;cursor:default}
+.btn+.btn{margin-top:8px}
+#next{margin-bottom:8px}
+.nat{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--warm-l);border:1.5px solid #e6bd8d;border-radius:12px;padding:8px 12px;cursor:pointer;min-height:54px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--warm);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.nat strong{display:block;font-size:15px}.nat span span{font-size:13px;color:var(--soft)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card ul{list-style:none}.card li{padding:6px 0;border-bottom:1px solid var(--line)}.card li:last-child{border:0}
+.ok{width:56px;height:56px;border-radius:50%;background:var(--green-l);color:var(--green);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.todo{border:1px dashed #8a9a93;border-radius:6px;padding:0 6px;font-size:12px;color:var(--soft)}
+dialog{border:0;border-radius:22px 22px 0 0;width:100%;max-width:420px;max-height:90vh;margin:auto auto 0;padding:20px 16px 24px;color:var(--ink)}
+@media(min-width:500px){dialog{margin:auto;border-radius:22px}}
+dialog::backdrop{background:#0b1f1a99}
+dialog h2{font-size:20px;margin:0 0 8px}
+dialog p{margin-bottom:14px}
+.close{float:right;border:0;background:var(--bg);border-radius:50%;width:40px;height:40px;cursor:pointer;margin:-6px 0 4px 8px;font-size:18px}
+:focus-visible{outline:3px solid #e08a2e;outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="back" id="back" aria-label="Retour" hidden>‹</button>
+    <div>
+      <div class="brand">Cabinet Les Allées</div>
+      <div class="step" id="step">Kiné · Ostéo · Orthophonie</div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ÉCRAN 1 : motif -->
+    <section class="screen on" id="s1">
+      <h1 tabindex="-1">Prendre rendez-vous</h1>
+      <p class="lead">En ligne à toute heure, ou avec Nathalie. Comme vous préférez.</p>
+
+      <h2>Réserver en ligne</h2>
+      <button class="choice" data-motif="bilan"><strong>Kiné : premier rendez-vous</strong><span>Bilan avant de commencer les séances</span><br><span class="tag">Ordonnance obligatoire</span></button>
+      <button class="choice" data-motif="postop"><strong>Kiné : après une opération</strong><span>Rééducation post-opératoire</span><br><span class="tag">Ordonnance obligatoire</span></button>
+      <button class="choice" data-motif="serie"><strong>Kiné : mes séances en cours</strong><span>Avec le même praticien</span></button>
+      <button class="choice" data-motif="osteo"><strong>Ostéopathie</strong><span>Adulte et enfant (nourrisson : par téléphone)</span></button>
+
+      <h2>Par téléphone uniquement</h2>
+      <button class="choice phone" data-sheet="doute"><strong>Kiné ou ostéo ? Je ne sais pas</strong><span>Nathalie vous oriente</span></button>
+      <button class="choice phone" data-sheet="nourrisson"><strong>Ostéo pour un nourrisson</strong></button>
+      <button class="choice phone" data-sheet="ortho"><strong>Orthophonie</strong><span>Bilan et séances</span></button>
+      <button class="choice phone" data-sheet="domicile"><strong>Kiné à domicile</strong></button>
+
+      <button class="link" data-sheet="modifier">Déplacer ou annuler un rendez-vous</button>
+    </section>
+
+    <!-- ÉCRAN 2 : créneau -->
+    <section class="screen" id="s2">
+      <h1 tabindex="-1" id="t2">Choisissez un créneau</h1>
+      <p class="lead" id="lead2"></p>
+      <div class="note" id="ordo">
+        <strong>Une ordonnance est obligatoire</strong> pour ce rendez-vous.
+        <label class="check"><input type="checkbox" id="hasOrdo"> J'ai mon ordonnance</label>
+        <button class="link" data-sheet="ordo">Je ne l'ai pas encore</button>
+      </div>
+      <div id="pratBlock">
+        <h2 id="pratTitle" style="margin-top:0"></h2>
+        <div class="chips" id="prats"></div>
+      </div>
+      <div id="slots"></div>
+      <button class="link" data-sheet="creneau">Aucun créneau ne me convient</button>
+    </section>
+
+    <!-- ÉCRAN 3 : coordonnées -->
+    <section class="screen" id="s3">
+      <h1 tabindex="-1">Qui vient au rendez-vous ?</h1>
+      <p class="lead" id="recap3"></p>
+      <div class="chips" style="margin-bottom:16px">
+        <button class="chip" id="moi" aria-pressed="true">Moi</button>
+        <button class="chip" id="proche" aria-pressed="false">Un proche</button>
+      </div>
+      <label class="field">Prénom <span class="hint" data-who></span><input id="prenom" autocomplete="given-name"></label>
+      <label class="field">Nom <span class="hint" data-who></span><input id="nom" autocomplete="family-name"></label>
+      <label class="field">Date de naissance <span class="hint" data-who></span><input id="naissance" type="date" max="2026-12-07"></label>
+      <label class="field"><span id="telLabel">Votre téléphone portable</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <p class="hint">Pour le SMS de confirmation et de rappel. Vos informations servent uniquement au rendez-vous. Paiement sur place.</p>
+      <p class="error" id="err3" role="alert" hidden></p>
+      <button class="link" id="demo">Maquette : remplir avec un exemple</button>
+    </section>
+
+    <!-- ÉCRAN 4 : confirmation -->
+    <section class="screen" id="s4">
+      <div id="done">
+        <div class="ok" aria-hidden="true">✓</div>
+        <h1 tabindex="-1">C'est réservé</h1>
+        <p class="lead" id="sms"></p>
+        <div class="card">
+          <strong id="who4"></strong>
+          <p class="hint" id="motif4"></p>
+          <ul id="list4"></ul>
+        </div>
+        <div class="note" id="ordo4"><strong>À apporter : votre ordonnance.</strong></div>
+        <p class="hint" style="margin-bottom:14px">Un SMS de rappel vous sera envoyé la veille. Paiement sur place.</p>
+        <button class="btn alt" id="move">Déplacer</button>
+        <button class="btn alt" data-sheet="annuler">Annuler</button>
+        <p class="hint" style="margin-top:8px">Délai d'annulation : <span class="todo">à définir</span></p>
+      </div>
+      <div id="cancelled" hidden>
+        <h1 tabindex="-1">Rendez-vous annulé</h1>
+        <p class="lead">Merci d'avoir prévenu. Le créneau est de nouveau proposé aux autres patients.</p>
+      </div>
+      <button class="link" id="home">Revenir à l'accueil</button>
+    </section>
+  </main>
+
+  <footer>
+    <button class="btn" id="next" hidden></button>
+    <button class="nat" data-sheet="nathalie">
+      <span class="avatar" aria-hidden="true">N</span>
+      <span><strong>Passer par Nathalie, au secrétariat</strong><span>Par téléphone ou sur demande de rappel</span></span>
+    </button>
+  </footer>
+</div>
+
+<dialog id="sheet" aria-labelledby="shTitle">
+  <button class="close" data-close aria-label="Fermer">✕</button>
+  <h2 id="shTitle"></h2>
+  <p id="shText"></p>
+  <div id="shMain">
+    <button class="btn" id="yesCancel" hidden>Oui, annuler</button>
+    <a class="btn" id="call" href="tel:+33199001234">Appeler le 01 99 00 12 34</a>
+    <p class="hint" id="hours" style="margin:8px 0 12px;text-align:center">Nathalie répond du lundi au jeudi, le matin.</p>
+    <button class="btn alt" id="askBack">Être rappelé par Nathalie</button>
+  </div>
+  <div id="backForm" hidden>
+    <label class="field">Prénom<input id="cbPrenom" autocomplete="given-name"></label>
+    <label class="field">Nom<input id="cbNom" autocomplete="family-name"></label>
+    <label class="field">Téléphone<input id="cbTel" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <p class="error" id="cbErr" role="alert" hidden>Indiquez votre prénom, votre nom et un numéro à 10 chiffres.</p>
+    <button class="btn" id="cbSend">Envoyer ma demande</button>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const MOTIFS = {
+  bilan:{label:"Kiné : premier rendez-vous",ordo:true,prats:["Karim","Julie"]},
+  postop:{label:"Kiné : après une opération",ordo:true,prats:["Karim","Julie"]},
+  serie:{label:"Kiné : séances en cours",ordo:false,prats:["Karim","Julie"]},
+  osteo:{label:"Ostéopathie",ordo:false,prats:["Sophie"]}
+};
+const DAYS = ["Mardi 8 décembre","Mercredi 9 décembre","Jeudi 10 décembre","Vendredi 11 décembre","Lundi 14 décembre"];
+const TIMES = {
+  Karim:[["17:30"],["09:00","14:15"],["18:00"],["11:30","16:00"],["08:30","17:30"]],
+  Julie:[["10:15","15:00"],["18:30"],["08:45","13:30"],["17:00"],["12:15","18:30"]],
+  Sophie:[["12:30"],["16:45"],["09:30","19:00"],["14:00"],["10:00","17:15"]]
+};
+let motif, prat, picked = [], screen = 1, forOther = false;
+
+const sheet = $("sheet");
+const SHEETS = {
+  nathalie:["Nathalie s'en occupe","Prendre, déplacer ou annuler un rendez-vous, poser une question : vous pouvez toujours passer par elle."],
+  doute:["Kiné ou ostéo ?","Pas besoin de choisir seul. Expliquez votre besoin à Nathalie, elle vous oriente."],
+  nourrisson:["Ostéo pour un nourrisson","Appelez le cabinet : Sophie évalue chaque demande par téléphone. En dehors des matinées, laissez un message."],
+  ortho:["Orthophonie","Les rendez-vous sont attribués par Camille. Appelez le cabinet pour faire votre demande. Pour un bilan, une ordonnance est obligatoire."],
+  domicile:["Kiné à domicile","Nous devons d'abord vérifier que votre adresse est dans la zone couverte."],
+  ordo:["Pas encore d'ordonnance","Demandez-la à votre médecin, puis revenez réserver. En cas de doute, Nathalie vous renseigne."],
+  creneau:["Trouvons un autre créneau","Nathalie peut chercher avec vous un horaire qui vous convient."],
+  modifier:["Déplacer ou annuler","Utilisez le lien reçu dans votre SMS de confirmation, ou passez par Nathalie."],
+  annuler:["Annuler ce rendez-vous ?","Le créneau sera proposé à un autre patient."]
+};
+function openSheet(key){
+  const [t,p] = SHEETS[key];
+  $("shTitle").textContent = t;
+  $("shText").textContent = p;
+  $("shMain").hidden = false;
+  $("backForm").hidden = true;
+  $("cbErr").hidden = true;
+  const cancel = key === "annuler";
+  $("yesCancel").hidden = !cancel;
+  $("call").className = cancel ? "btn alt" : "btn";
+  $("call").style.marginTop = cancel ? "8px" : "0";
+  // Ortho et nourrisson : téléphone seulement
+  $("askBack").hidden = ["ortho","nourrisson","annuler"].includes(key);
+  $("hours").textContent = key === "nourrisson" || key === "ortho"
+    ? "Secrétariat : du lundi au jeudi, le matin."
+    : "Nathalie répond du lundi au jeudi, le matin.";
+  sheet.showModal();
+}
+
+function go(n){
+  screen = n;
+  document.querySelectorAll(".screen").forEach((s,i)=>s.classList.toggle("on",i===n-1));
+  $("back").hidden = n===1 || n===4;
+  $("step").textContent = ["Kiné · Ostéo · Orthophonie","Étape 2 sur 3 · Créneau","Étape 3 sur 3 · Coordonnées","Confirmation"][n-1];
+  $("main").scrollTop = 0;
+  updateNext();
+  document.querySelector("#s"+n+" h1").focus({preventScroll:true});
+}
+
+function updateNext(){
+  const b = $("next");
+  b.hidden = screen!==2 && screen!==3;
+  if(screen===2){
+    const needOrdo = MOTIFS[motif].ordo && !$("hasOrdo").checked;
+    b.disabled = !picked.length || needOrdo;
+    b.textContent = !picked.length ? "Choisissez un créneau"
+      : needOrdo ? "Cochez « J'ai mon ordonnance »"
+      : picked.length>1 ? `Continuer avec ${picked.length} séances` : "Continuer";
+  }
+  if(screen===3){ b.disabled=false; b.textContent="Confirmer le rendez-vous"; }
+}
+
+function chip(html,on,fn){
+  const b = document.createElement("button");
+  b.className="chip"; b.innerHTML=html; b.setAttribute("aria-pressed",on); b.onclick=fn;
+  return b;
+}
+
+function renderSlots(){
+  const m = MOTIFS[motif];
+  $("prats").replaceChildren(...m.prats.map(p=>chip(p,p===prat,()=>{
+    if(p!==prat){prat=p;picked=[];renderSlots();}
+  })));
+  const box = $("slots");
+  box.replaceChildren();
+  if(prat){
+    DAYS.forEach((d,i)=>{
+      const h = document.createElement("h2"); h.textContent=d;
+      const row = document.createElement("div"); row.className="chips";
+      TIMES[prat][i].forEach(t=>{
+        const v = `${d} à ${t.replace(":"," h ")}`;
+        const freed = i===0 ? "<small>Vient de se libérer</small>" : "";
+        row.append(chip(t+freed,picked.includes(v),e=>{
+          const on = !picked.includes(v);
+          if(motif==="serie") picked = on ? [...picked,v] : picked.filter(x=>x!==v);
+          else {
+            picked = on ? [v] : [];
+            box.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",false));
+          }
+          e.currentTarget.setAttribute("aria-pressed",on);
+          updateNext();
+        }));
+      });
+      box.append(h,row);
+    });
+  }
+  updateNext();
+}
+
+function chooseMotif(key){
+  motif = key; picked = [];
+  const m = MOTIFS[key];
+  prat = key==="serie" ? null : m.prats[0];
+  $("t2").textContent = key==="serie" ? "Choisissez vos séances" : "Choisissez un créneau";
+  $("lead2").textContent = key==="serie" ? "Vous pouvez en réserver plusieurs d'un coup." : m.label + (key==="osteo" ? " avec Sophie" : "");
+  $("pratTitle").textContent = key==="serie" ? "Qui vous suit ?" : "Praticien";
+  $("pratBlock").hidden = m.prats.length<2;
+  $("ordo").hidden = !m.ordo;
+  $("hasOrdo").checked = false;
+  go(2);
+  renderSlots();
+}
+
+function setWho(other){
+  forOther = other;
+  $("moi").setAttribute("aria-pressed",!other);
+  $("proche").setAttribute("aria-pressed",other);
+  document.querySelectorAll("[data-who]").forEach(e=>e.textContent=other?"de votre proche":"");
+  ["prenom","nom"].forEach(id=>$(id).autocomplete = other ? "off" : id==="nom" ? "family-name" : "given-name");
+}
+
+const validTel = v => v.replace(/\D/g,"").length>=10;
+
+function confirmBooking(){
+  const prenom=$("prenom").value.trim(), nom=$("nom").value.trim(), dob=$("naissance").value, tel=$("tel").value.trim();
+  const err=$("err3");
+  if(!prenom||!nom||!dob||dob>"2026-12-07"||!validTel(tel)){
+    err.textContent="Remplissez les 4 champs (téléphone à 10 chiffres).";
+    err.hidden=false; err.scrollIntoView({block:"center"}); return;
+  }
+  err.hidden=true;
+  if(motif==="osteo" && dob>"2024-12-07"){ openSheet("nourrisson"); return; }
+  $("who4").textContent = `${prenom} ${nom}`;
+  $("motif4").textContent = `${MOTIFS[motif].label} · avec ${prat}`;
+  $("list4").replaceChildren(...[...picked].sort((a,b)=>DAYS.findIndex(d=>a.startsWith(d))-DAYS.findIndex(d=>b.startsWith(d))||a.localeCompare(b)).map(v=>{
+    const li=document.createElement("li"); li.textContent=v; return li;
+  }));
+  $("sms").textContent = `Un SMS de confirmation est envoyé au ${tel}.`;
+  $("ordo4").hidden = !MOTIFS[motif].ordo;
+  $("move").textContent = picked.length>1 ? "Modifier mes séances" : "Déplacer";
+  $("done").hidden=false; $("cancelled").hidden=true;
+  go(4);
+}
+
+document.querySelectorAll("[data-motif]").forEach(b=>b.onclick=()=>chooseMotif(b.dataset.motif));
+document.querySelectorAll("[data-sheet]").forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));
+document.querySelector("[data-close]").onclick=()=>sheet.close();
+sheet.onclick=e=>{ if(e.target===sheet) sheet.close(); };
+$("hasOrdo").onchange=updateNext;
+$("back").onclick=()=>go(screen-1);
+$("next").onclick=()=>screen===2 ? go(3) : confirmBooking();
+$("moi").onclick=()=>setWho(false);
+$("proche").onclick=()=>setWho(true);
+$("demo").onclick=()=>{
+  $("prenom").value=forOther?"Louise":"Claire";
+  $("nom").value="Martin";
+  $("naissance").value=forOther?"1948-03-12":"1987-06-24";
+  $("tel").value="06 39 98 00 00";
+};
+$("move").onclick=()=>{ go(2); renderSlots(); };
+$("yesCancel").onclick=()=>{
+  sheet.close();
+  $("done").hidden=true; $("cancelled").hidden=false;
+  picked=[]; $("main").scrollTop=0;
+};
+$("home").onclick=()=>{
+  ["prenom","nom","naissance","tel"].forEach(id=>$(id).value="");
+  setWho(false); picked=[]; go(1);
+};
+$("askBack").onclick=()=>{
+  $("shTitle").textContent="Être rappelé";
+  $("shText").textContent="Nathalie vous rappelle lors de sa prochaine matinée (du lundi au jeudi).";
+  $("shMain").hidden=true; $("backForm").hidden=false;
+};
+$("cbSend").onclick=()=>{
+  if(!$("cbPrenom").value.trim()||!$("cbNom").value.trim()||!validTel($("cbTel").value)){ $("cbErr").hidden=false; return; }
+  $("shTitle").textContent="Demande envoyée";
+  $("shText").textContent="Nathalie vous rappellera au "+$("cbTel").value.trim()+".";
+  $("backForm").hidden=true;
+};
+</script>
+</body>
+</html>
