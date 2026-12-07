@@ -14,7 +14,7 @@ Dans le menu des modèles de Claude, choisissez **Sonnet** : la maquette arrive 
 Nouvelle conversation. Collez ce texte, **joignez l'idée de départ**, envoyez.
 
 ```text
-En tant que designer senior, crée un artifact : une maquette cliquable pour mobile de la prise de RDV en ligne du Cabinet Les Allées (kiné, ostéo, orthophonie).
+Crée un artifact : une maquette cliquable pour mobile de la prise de RDV en ligne du Cabinet Les Allées (kiné, ostéo, orthophonie).
 Pars de l'idée de départ jointe. 4 écrans maximum, simple et lisible.
 ```
 
@@ -25,7 +25,7 @@ Cliquez le parcours, comme un patient. Gardez cette conversation ouverte.
 **Nouvelle conversation.** Collez ce texte, remplacez la ligne entre crochets par votre phrase du cas 1, **joignez l'idée de départ et le cadrage**, envoyez.
 
 ```text
-En tant que designer senior, crée un artifact : une maquette cliquable pour mobile de la prise de RDV en ligne du Cabinet Les Allées (kiné, ostéo, orthophonie).
+Crée un artifact : une maquette cliquable pour mobile de la prise de RDV en ligne du Cabinet Les Allées (kiné, ostéo, orthophonie).
 Pars de l'idée de départ jointe. 4 écrans maximum, simple et lisible.
 
 Respecte le cadrage joint.

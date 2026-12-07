@@ -4,7 +4,7 @@ description: Maquette cliquable à partir d'une idée de départ. À utiliser qu
 ---
 
 **Trigger**
-En tant que designer senior, crée un artifact : une maquette cliquable pour mobile de la prise de RDV en ligne du Cabinet Les Allées (kiné, ostéo, orthophonie).
+Crée un artifact : une maquette cliquable pour mobile de la prise de RDV en ligne du Cabinet Les Allées (kiné, ostéo, orthophonie).
 
 **Commands / Instructions**
 Pars de l'idée de départ jointe.

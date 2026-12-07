@@ -1,7 +1,5 @@
 # Cas 3 · Prétest persona : prêt à coller
 
-Pendant l'atelier, ce cas est montré en démo s'il reste du temps. Vous pouvez le refaire chez vous.
-
 Claude joue une personne précise et essaie de prendre RDV avec votre maquette. **Le skill donne la méthode. Vous donnez la personne.**
 
 Ici, c'est Fatima. Elle vient de l'[avis n° 10](../donnees/avis-patients.md) : elle prend les RDV de sa mère de 82 ans et voudrait voir les créneaux le soir. Nous avons ajouté deux détails : ce sont des RDV de kiné, et elle réserve sur son téléphone.

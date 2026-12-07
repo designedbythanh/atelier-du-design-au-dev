@@ -18,7 +18,7 @@ Tout ce qu'il faut pour les 3 cas pratiques. Le cas est fictif : **Cabinet Les A
 |---|---|---|---|
 | 1 · Cadrage | En binôme, 15 min | [**Ouvrir le cas 1**](prets-a-coller/cas1-cadrage.md) | [`cabinet.md`](donnees/cabinet.md), [`avis-patients.md`](donnees/avis-patients.md), [`notes-secretariat.md`](donnees/notes-secretariat.md) |
 | 2 · Maquette | En binôme, 20 min | [**Ouvrir le cas 2**](prets-a-coller/cas2-maquette.md) | v0 : [`cas2-idee-de-depart.md`](entrees/cas2-idee-de-depart.md). v1 : le même fichier + [`cas2-cadrage.md`](entrees/cas2-cadrage.md) |
-| 3 · Prétest persona | Démo, s'il reste du temps | [**Ouvrir le cas 3**](prets-a-coller/cas3-persona.md) | Rien si vous restez dans la conversation de votre maquette v1. Sinon : [`cas3-maquette.html`](entrees/cas3-maquette.html) |
+| 3 · Prétest persona | En binôme, 10 min | [**Ouvrir le cas 3**](prets-a-coller/cas3-persona.md) | Rien si vous restez dans la conversation de votre maquette v1. Sinon : [`cas3-maquette.html`](entrees/cas3-maquette.html) |
 
 ## La boucle
 
@@ -29,7 +29,7 @@ Tout ce qu'il faut pour les 3 cas pratiques. Le cas est fictif : **Cabinet Les A
 3. **Cas 2.** Vous créez une maquette v0 avec l'idée de départ seule.
 4. Vous créez une maquette v1 dans une nouvelle conversation, avec le cadrage du kit et votre phrase.
 5. Vous comparez les deux maquettes.
-6. **Cas 3, en démo.** Claude joue Fatima, qui prend les RDV de sa mère, et essaie la maquette v1. On choisit un blocage, Claude le corrige.
+6. **Cas 3.** Claude joue Fatima, qui prend les RDV de sa mère, et essaie votre maquette v1. Vous choisissez un blocage, Claude le corrige.
 
 Le cadrage du cas 2 est déjà prêt dans le kit : pas besoin de rédiger le vôtre. Les skills de départ, seuls, sont dans [`skills-v0/`](skills-v0/).
 
