@@ -39,8 +39,8 @@ Pas de phrase ? Prenez celle-ci : « Nathalie, la secrétaire, craint que tout p
 
 Mettez les deux maquettes côte à côte et montrez-les à une autre paire.
 
-- Où est votre point grave à l'écran ? Le patient le voit-il au bon moment ?
-- Essayez de réserver pour un nourrisson. Que dit chaque maquette ? Que dit le cadrage ?
+- **Design Critique** : où est votre point grave à l'écran ? Le patient le voit-il au bon moment ?
+- **Edge Case** : essayez de réserver pour un nourrisson. Que dit chaque maquette ? Que dit le cadrage ?
 - Qu'est-ce que le v1 ne règle toujours pas ?
 
 Deux choses ont changé entre le v0 et le v1 : le cadrage et votre phrase. Le cadrage donne les règles du cabinet. Votre phrase dit ce qui compte le plus.
