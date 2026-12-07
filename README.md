@@ -79,6 +79,12 @@ Partez du [template d'une page](template/skill-template.md).
 | Le format utile pour la personne suivante | Les templates rigides |
 | « N'invente rien : signale ce qui manque » | |
 
+## Demain, avec votre projet
+
+Le skill, c'est votre façon de travailler. Le cadrage, c'est le projet. Quand vous changez de projet, vous gardez le skill et vous changez le cadrage.
+
+Vous avez sans doute déjà ce cadrage sous un autre nom : brief, PRD, page Notion. Pour le compléter, répondez aux [5 questions du template de cadrage](template/cadrage-template.md), puis joignez-le à vos conversations. Le format importe peu. Gardez-le court et à jour.
+
 ## Après l'atelier
 
 Les v1 de Thanh pour les 3 cas et un guide pour installer un skill seront ajoutés ici.
